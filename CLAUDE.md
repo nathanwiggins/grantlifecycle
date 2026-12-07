@@ -70,7 +70,7 @@ Unless a request explicitly says otherwise, keep these intact:
 - `index.html` — the live page (everything: markup, CSS, JS, inline).
 - `plan.html` — the plan for BANISTER, the new SPARC Data system (from the team's whiteboard
   brainstorm). Same design system and same self-contained rules as
-  `index.html`; linked from the main page's hero.
+  `index.html`. Not linked from the main page — reachable only by direct URL.
 - `LifeCycle.md` — the source checklist the page content is drawn from.
 - `README.md` — minimal, not the source of truth for anything.
 - `CLAUDE.md` — this file.
