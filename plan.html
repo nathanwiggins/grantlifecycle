@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SPARC Data Plan — SUU Sponsored Programs</title>
-<meta name="description" content="The plan for BANISTER (Better Awards, Notarizations, Integrations, Submissions, and Tracking | Ecosystem for Research), the new SPARC Data system: how it takes in Banner data through an Argos email handoff, keeps it in Google Sheets as its backend, and organizes the work into five modules, the statuses a grant moves through, who owns each module, the three development phases, and the values guiding it.">
+<meta name="description" content="The plan for BANISTER (Better Awards, Notarizations, Integrations, Submissions, and Tracking | Ecosystem for Research), the new SPARC Data system: how it takes in Banner data through an Argos email handoff, keeps it in Google Sheets as its backend, and organizes the work into five modules, the statuses a grant moves through, the three development phases, and the values guiding it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23db0000'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -962,111 +962,6 @@
     margin-bottom: 0.45rem;
   }
 
-  /* ---------- Assignments ---------- */
-  .assignments{
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.9rem;
-  }
-  @media (max-width: 900px){
-    .assignments{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  @media (max-width: 600px){
-    .assignments{ grid-template-columns: 1fr; gap: 0.7rem; }
-  }
-  .assign{
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.2rem 1.2rem 1.3rem;
-  }
-  .assign::before{
-    content: "";
-    position: absolute;
-    left: 0; right: 0; top: 0;
-    height: 3px;
-    background: var(--accent);
-  }
-  .assign-head{
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "ic num"
-      "title title";
-    align-items: center;
-    row-gap: 0.9rem;
-  }
-  .assign-ic{
-    grid-area: ic;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 10px;
-    background: var(--accent-wash);
-    color: var(--accent-bright);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .assign-ic svg{ width: 22px; height: 22px; }
-  .assign-num{
-    grid-area: num;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    color: var(--text-faint);
-  }
-  .assign h3{
-    grid-area: title;
-    font-family: var(--font-display);
-    font-size: 1.02rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    margin: 0;
-  }
-  .assign-owner{
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    margin-top: auto;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-  }
-  .avatar{
-    flex-shrink: 0;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--on-accent);
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 0.95rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .assign-owner .k{ margin-bottom: 0.05rem; }
-  .assign-owner strong{
-    display: block;
-    font-size: 1.1rem;
-    font-weight: 600;
-    line-height: 1.2;
-  }
-  @media (max-width: 600px){
-    .assign{ gap: 0.8rem; padding: 1rem 1.1rem 1.1rem; }
-    .assign-head{
-      grid-template-columns: auto 1fr auto;
-      grid-template-areas: "ic title num";
-      column-gap: 0.8rem;
-    }
-    .assign-owner{ padding-top: 0.8rem; }
-  }
-
   /* ---------- Development phases ---------- */
   .phases{
     list-style: none;
@@ -1537,7 +1432,7 @@
   <div>
     <p class="eyebrow">SPARC — System Planning</p>
     <h1>SPARC <em>Data</em></h1>
-    <p class="lede">The plan from our whiteboard brainstorm, cleaned up: the new system we're building, how it connects to the tools SPARC already uses, the statuses every grant moves through, who owns each module, the three phases of development, every field in the data dictionary, and the five values we're holding it to.</p>
+    <p class="lede">The plan from our whiteboard brainstorm, cleaned up: the new system we're building, how it connects to the tools SPARC already uses, the statuses every grant moves through, the three phases of development, every field in the data dictionary, and the five values we're holding it to.</p>
     <div class="stat-row">
       <div class="stat-chip"><b>1</b><span>System</span></div>
       <div class="stat-chip"><b>5</b><span>Modules</span></div>
@@ -2006,81 +1901,10 @@
     </div>
   </section>
 
-  <!-- ============ ASSIGNMENTS ============ -->
-  <section class="block" id="assignments">
-    <div class="block-heading">
-      <span class="idx">03</span>
-      <h2>Assignments</h2>
-    </div>
-    <p class="block-intro">Each of the system's five modules has an owner on the team.</p>
-
-    <div class="assignments">
-      <article class="assign reveal">
-        <div class="assign-head">
-          <span class="assign-ic" aria-hidden="true"><svg><use href="#i-pre"/></svg></span>
-          <h3>Pre-Award</h3>
-          <span class="assign-num">01</span>
-        </div>
-        <div class="assign-owner">
-          <span class="avatar" aria-hidden="true">J</span>
-          <div><span class="k">Owner</span><strong>Jane</strong></div>
-        </div>
-      </article>
-
-      <article class="assign reveal">
-        <div class="assign-head">
-          <span class="assign-ic" aria-hidden="true"><svg><use href="#i-post"/></svg></span>
-          <h3>Post-Award</h3>
-          <span class="assign-num">02</span>
-        </div>
-        <div class="assign-owner">
-          <span class="avatar" aria-hidden="true">O</span>
-          <div><span class="k">Owner</span><strong>Owen</strong></div>
-        </div>
-      </article>
-
-      <article class="assign reveal">
-        <div class="assign-head">
-          <span class="assign-ic" aria-hidden="true"><svg><use href="#i-report"/></svg></span>
-          <h3>Reporting</h3>
-          <span class="assign-num">03</span>
-        </div>
-        <div class="assign-owner">
-          <span class="avatar" aria-hidden="true">S</span>
-          <div><span class="k">Owner</span><strong>Santhosh</strong></div>
-        </div>
-      </article>
-
-      <article class="assign reveal">
-        <div class="assign-head">
-          <span class="assign-ic" aria-hidden="true"><svg><use href="#i-forms"/></svg></span>
-          <h3>Forms</h3>
-          <span class="assign-num">04</span>
-        </div>
-        <div class="assign-owner">
-          <span class="avatar" aria-hidden="true">J</span>
-          <div><span class="k">Owner</span><strong>Josi</strong></div>
-        </div>
-      </article>
-
-      <article class="assign reveal">
-        <div class="assign-head">
-          <span class="assign-ic" aria-hidden="true"><svg><use href="#i-cal"/></svg></span>
-          <h3>Calendar</h3>
-          <span class="assign-num">05</span>
-        </div>
-        <div class="assign-owner">
-          <span class="avatar" aria-hidden="true">D</span>
-          <div><span class="k">Owner</span><strong>Dohyeon</strong></div>
-        </div>
-      </article>
-    </div>
-  </section>
-
   <!-- ============ PHASES ============ -->
   <section class="block" id="phases">
     <div class="block-heading">
-      <span class="idx">04</span>
+      <span class="idx">03</span>
       <h2>Development Phases</h2>
     </div>
     <p class="block-intro">Development is broken into three phases.</p>
@@ -2140,7 +1964,7 @@
   <!-- ============ DATA DICTIONARY ============ -->
   <section class="block" id="dictionary">
     <div class="block-heading">
-      <span class="idx">05</span>
+      <span class="idx">04</span>
       <h2>Data Dictionary</h2>
     </div>
     <p class="block-intro">Every grant in BANISTER carries these 39 fields. Click a field to see its code name, what goes in it, when a grant needs it, and the rules BANISTER checks.</p>
@@ -2166,7 +1990,7 @@
   <!-- ============ VALUES ============ -->
   <section class="block" id="values">
     <div class="block-heading">
-      <span class="idx">06</span>
+      <span class="idx">05</span>
       <h2>Values</h2>
     </div>
     <ol class="values reveal">
