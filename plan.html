@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SPARC Data Plan — SUU Sponsored Programs</title>
-<meta name="description" content="The plan for BANISTER (Better Awards, Notarizations, Integrations, Submissions, and Tracking | Ecosystem for Research), the new SPARC Data system: how it takes in Banner data through an Argos email handoff, keeps it in Google Sheets as its backend, and organizes the work into five modules, the statuses a grant moves through, the three development phases, and the values guiding it.">
+<meta name="description" content="The plan for BANISTER (Better Awards, Notarizations, Integrations, Submissions, and Tracking | Ecosystem for Research), the new SPARC Data system: how it takes in Banner data through an Argos email handoff, keeps it in Google Sheets as its backend, and organizes the work into five modules, the statuses a grant moves through, the month-by-month development timeline, and the values guiding it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23db0000'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -962,7 +962,7 @@
     margin-bottom: 0.45rem;
   }
 
-  /* ---------- Development phases ---------- */
+  /* ---------- Development timeline ---------- */
   .phases{
     list-style: none;
     margin: 0;
@@ -996,9 +996,10 @@
     border: 2px solid var(--accent);
     box-shadow: 0 0 0 5px var(--accent-wash);
     color: var(--accent-bright);
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 0.95rem;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
   }
   .phase-line{
     position: absolute;
@@ -1059,36 +1060,6 @@
     margin: 0;
     color: var(--text-dim);
     font-size: 0.94rem;
-  }
-  .phase-card abbr{
-    text-decoration: underline dotted;
-    text-underline-offset: 3px;
-    cursor: help;
-  }
-  .phase-tags{
-    list-style: none;
-    margin: 1rem 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .phase-tags li{
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--surface-2);
-    color: var(--text-dim);
-  }
-  .phase-tags li.to{
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--accent-bright);
-    font-size: 0.8rem;
   }
   @media (max-width: 720px){
     .phases{ grid-template-columns: 1fr; }
@@ -1432,7 +1403,7 @@
   <div>
     <p class="eyebrow">SPARC — System Planning</p>
     <h1>SPARC <em>Data</em></h1>
-    <p class="lede">The plan from our whiteboard brainstorm, cleaned up: the new system we're building, how it connects to the tools SPARC already uses, the statuses every grant moves through, the three phases of development, every field in the data dictionary, and the five values we're holding it to.</p>
+    <p class="lede">The plan from our whiteboard brainstorm, cleaned up: the new system we're building, how it connects to the tools SPARC already uses, the statuses every grant moves through, what we're developing each month, every field in the data dictionary, and the five values we're holding it to.</p>
     <div class="stat-row">
       <div class="stat-chip"><b>1</b><span>System</span></div>
       <div class="stat-chip"><b>5</b><span>Modules</span></div>
@@ -1901,61 +1872,44 @@
     </div>
   </section>
 
-  <!-- ============ PHASES ============ -->
-  <section class="block" id="phases">
+  <!-- ============ TIMELINE ============ -->
+  <section class="block" id="timeline">
     <div class="block-heading">
       <span class="idx">03</span>
-      <h2>Development Phases</h2>
+      <h2>Development Timeline</h2>
     </div>
-    <p class="block-intro">Development is broken into three phases.</p>
+    <p class="block-intro">What we're developing each month, from December through February.</p>
 
     <ol class="phases">
       <li class="phase reveal">
         <div class="phase-marker" aria-hidden="true">
-          <span class="phase-dot">1</span>
+          <span class="phase-dot">DEC</span>
           <span class="phase-line"></span>
         </div>
         <div class="phase-card">
-          <span class="k">Phase 01</span>
-          <h3>New SPARC Data System</h3>
-          <p>Developing a custom <abbr title="electronic research administration">eRA</abbr> system for the SPARC Office.</p>
-          <ul class="phase-tags">
-            <li>Custom eRA system</li>
-            <li>SPARC Office</li>
-          </ul>
+          <span class="k"><time datetime="2026-12">December 2026</time></span>
+          <h3>Alpha Testing &amp; Data Infrastructure</h3>
         </div>
       </li>
 
       <li class="phase reveal">
         <div class="phase-marker" aria-hidden="true">
-          <span class="phase-dot">2</span>
+          <span class="phase-dot">JAN</span>
           <span class="phase-line"></span>
         </div>
         <div class="phase-card">
-          <span class="k">Phase 02</span>
-          <h3>Feature Integration and Networking</h3>
-          <p>Building in full automated forms, approval queues, and app integrations.</p>
-          <ul class="phase-tags">
-            <li>Automated forms</li>
-            <li>Approval queues</li>
-            <li>App integrations</li>
-          </ul>
+          <span class="k"><time datetime="2027-01">January 2027</time></span>
+          <h3>Beta Testing &amp; SPARC Reports</h3>
         </div>
       </li>
 
       <li class="phase reveal">
         <div class="phase-marker" aria-hidden="true">
-          <span class="phase-dot">3</span>
+          <span class="phase-dot">FEB</span>
         </div>
         <div class="phase-card">
-          <span class="k">Phase 03</span>
-          <h3>SUU Portal Transfer</h3>
-          <p>Relocating hosting from Google Suite to the SUU Portal.</p>
-          <ul class="phase-tags">
-            <li>Google Suite</li>
-            <li class="to" aria-label="to">→</li>
-            <li>SUU Portal</li>
-          </ul>
+          <span class="k"><time datetime="2027-02">February 2027</time></span>
+          <h3>Budget &amp; Forms Integration</h3>
         </div>
       </li>
     </ol>
