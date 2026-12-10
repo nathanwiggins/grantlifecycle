@@ -303,7 +303,8 @@
       "format": "YYYY-MM-DD",
       "rules": [
         "Places the proposal in a reporting period."
-      ]
+      ],
+      "extraction_tip": "Often not recorded in the grant files. Use the smartgrantlookup skill to find it in our saved spreadsheet."
     },
     {
       "name": "Amount Requested",
