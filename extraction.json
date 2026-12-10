@@ -31,6 +31,9 @@
     "Percent": "A rate from 0% to 100%, with up to 2 decimal places.",
     "JSON": "A list of rows, each with the sub-fields shown."
   },
+  "extraction_tips": {
+    "Blank fields": "Leave a field with no value truly blank: an empty cell, never “blank”, “[]”, “N/A”, “none” or another stand-in. That goes for list fields too."
+  },
   "fields": [
     {
       "name": "BANISTER ID",
@@ -257,7 +260,8 @@
       "format": "YYYY-MM-DDThh:mm±hh:mm, for example 2026-12-10T17:00-05:00 for 5 PM Eastern",
       "rules": [
         "Shows on the Calendar in blue while the proposal is In Development or Submitted."
-      ]
+      ],
+      "extraction_tip": "Often not in the files. Leave it blank if you can’t find it."
     },
     {
       "name": "Proposal Identification Number",
@@ -357,7 +361,8 @@
       "rules": [
         "Places the award in a reporting period.",
         "BANISTER warns when it’s before the Submission Date."
-      ]
+      ],
+      "extraction_tip": "SPARC is NOTORIOUSLY bad at tracking this field because there’s no clear convention. Use the date the award is fully executed."
     },
     {
       "name": "Amount Awarded",
