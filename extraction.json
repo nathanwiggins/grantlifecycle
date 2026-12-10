@@ -1,246 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BANISTER Data Dictionary JSON — SUU Sponsored Programs</title>
-<meta name="description" content="The BANISTER Data Dictionary as JSON, for AI agents that extract grant data: all 39 fields with their code names, entry types, when each is required, allowed values, rules and extraction tips.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23db0000'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  /* ---------- Tokens (same as plan.html) ---------- */
-  :root{
-    --bg: #0a0a0c;
-    --surface: #17171d;
-    --surface-2: #1e1e26;
-    --panel: #0f0f13;
-    --border: #2a2a33;
-    --text: #f2f0ee;
-    --text-dim: #9a99a6;
-    --text-faint: #6b6a76;
-    --accent: #db0000;
-    --accent-bright: #ff3b3b;
-    --accent-dim: #6e0000;
-    --accent-wash: rgba(219, 0, 0, 0.12);
-    --on-accent: #ffffff;
-    --font-display: 'Orbitron', sans-serif;
-    --font-body: 'IBM Plex Sans', -apple-system, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-    --radius: 14px;
-    --motion-fast: 0.2s;
-  }
-
-  @media (prefers-color-scheme: light){
-    :root{
-      --bg: #f7f5f2;
-      --surface: #ffffff;
-      --surface-2: #f0eeea;
-      --panel: #efece7;
-      --border: #e3e0da;
-      --text: #18171a;
-      --text-dim: #59565f;
-      --text-faint: #8a8790;
-      --accent: #db0000;
-      --accent-bright: #b40000;
-      --accent-dim: #f6cccc;
-      --accent-wash: rgba(219, 0, 0, 0.07);
-      --on-accent: #ffffff;
-    }
-  }
-
-  *{ box-sizing: border-box; }
-  @media (prefers-reduced-motion: reduce){
-    *, *::before, *::after{ transition-duration: 0.001ms !important; }
-  }
-
-  body{
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  ::selection{ background: var(--accent); color: #fff; }
-  a{ color: var(--accent-bright); }
-
-  /* ---------- Ambient background ---------- */
-  .field{
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background:
-      radial-gradient(ellipse 60% 40% at 15% 0%, var(--accent-wash), transparent 60%),
-      radial-gradient(ellipse 50% 35% at 100% 30%, var(--accent-wash), transparent 60%);
-  }
-
-  /* ---------- Top bar ---------- */
-  .topbar{
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.9rem clamp(1.25rem, 4vw, 3rem);
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-  }
-  .topbar .mark{ display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
-  .topbar .mark .plate{
-    background: #fff;
-    border-radius: 26px;
-    padding: 1.2rem 2.2rem;
-    height: 120px;
-    display: flex;
-    align-items: center;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
-  }
-  .topbar .mark .plate img{ height: 100%; width: auto; display: block; }
-  .topbar .mark span.label{
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .nav-pill{
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.4rem 0.85rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    color: var(--text-dim);
-    background: var(--surface);
-    text-decoration: none;
-    white-space: nowrap;
-    transition: color var(--motion-fast), border-color var(--motion-fast);
-  }
-  .nav-pill:hover, .nav-pill:focus-visible{ color: var(--accent-bright); border-color: var(--accent-dim); }
-
-  /* ---------- Page ---------- */
-  main{
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem) 6rem;
-  }
-  h1{
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.3rem, 3vw, 1.8rem);
-    letter-spacing: 0.02em;
-    margin: 0 0 0.75rem;
-  }
-  .intro{ color: var(--text-dim); max-width: 64ch; margin: 0 0 1.75rem; }
-  .intro code{
-    font-family: var(--font-mono);
-    font-size: 0.84em;
-    padding: 0.05rem 0.35rem;
-    border-radius: 6px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-  }
-
-  /* ---------- The JSON ---------- */
-  .json-bar{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 0.6rem;
-  }
-  .k{
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-faint);
-  }
-  .copy{
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.45rem 1rem;
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    background: var(--accent);
-    color: var(--on-accent);
-    cursor: pointer;
-    transition: background var(--motion-fast), border-color var(--motion-fast);
-  }
-  .copy:hover{ background: var(--accent-bright); border-color: var(--accent-bright); }
-  .copy:focus-visible{ outline: 2px solid var(--accent-bright); outline-offset: 2px; }
-  .json{
-    margin: 0;
-    padding: 1.1rem 1.25rem;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    line-height: 1.55;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    tab-size: 2;
-  }
-  .json:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  /* ---------- Footer ---------- */
-  footer{
-    border-top: 1px solid var(--border);
-    padding: 2.5rem clamp(1.25rem, 4vw, 3rem) 3rem;
-    max-width: 1080px;
-    margin: 0 auto;
-  }
-  footer .foot-row{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--text-faint);
-  }
-
-  @media (max-width: 640px){
-    .topbar{ padding: 0.6rem 1rem; gap: 0.5rem; }
-    .topbar .mark .plate{ height: 40px; padding: 0.4rem 0.7rem; border-radius: 10px; }
-    .topbar .mark span.label{ display: none; }
-    .nav-pill{ font-size: 0.62rem; padding: 0.35rem 0.6rem; }
-    .json{ font-size: 0.72rem; padding: 0.9rem; }
-  }
-</style>
-</head>
-<body>
-
-<div class="field" aria-hidden="true"></div>
-
-<div class="topbar">
-  <a class="mark" href="index.html">
-    <span class="plate"><img src="assets/sparc-logo.png" alt="SUU Sponsored Programs, Agreements, Research & Contracts"></span>
-    <span class="label">SPARC Data Plan</span>
-  </a>
-  <a class="nav-pill" href="plan.html#dictionary">← Data Dictionary</a>
-</div>
-
-<main>
-  <h1>Data Dictionary JSON</h1>
-  <p class="intro">The BANISTER <a href="plan.html#dictionary">Data Dictionary</a> as JSON, for AI agents that extract grant data from proposals and award documents. Each field gives its code name (<code>key</code>), entry type, when a grant needs it, its allowed values and the rules BANISTER checks. Some also carry an <code>extraction_tip</code>.</p>
-
-  <div class="json-bar">
-    <span class="k">39 fields · JSON</span>
-    <button type="button" class="copy" data-copy>Copy JSON</button>
-  </div>
-  <!-- The dictionary as JSON; this is a hand-kept copy of plan.html's Data Dictionary section. -->
-  <pre class="json" id="dictionary" tabindex="0" aria-label="Data Dictionary JSON">{
+{
   "title": "BANISTER Data Dictionary",
   "about": "The 39 fields every grant in BANISTER carries, for AI agents that extract grant data from proposals and award documents.",
   "source": "https://nathanwiggins.github.io/grantlifecycle/plan.html#dictionary",
@@ -267,7 +25,7 @@
     "Auto Fill": "Filled in from other fields.",
     "Assisted Entry": "Suggested from a list; new values are allowed.",
     "Date": "A date, YYYY-MM-DD.",
-    "Date, Time &amp; Zone": "A date, a time and a US time zone.",
+    "Date, Time & Zone": "A date, a time and a US time zone.",
     "Date or Ongoing": "A date, or the word Ongoing.",
     "Currency": "Whole dollars, no cents.",
     "Percent": "A rate from 0% to 100%, with up to 2 decimal places.",
@@ -494,7 +252,7 @@
       "key": "due_date",
       "section": "Proposal Details",
       "description": "When the proposal is due to the sponsor.",
-      "entry_type": "Date, Time &amp; Zone",
+      "entry_type": "Date, Time & Zone",
       "required": "Optional",
       "format": "YYYY-MM-DDThh:mm±hh:mm, for example 2026-12-10T17:00-05:00 for 5 PM Eastern",
       "rules": [
@@ -673,7 +431,7 @@
       "name": "Indirect Rate",
       "key": "indirect_rate",
       "section": "Indirect Costs",
-      "description": "The indirect (F&amp;A) rate.",
+      "description": "The indirect (F&A) rate.",
       "entry_type": "Percent",
       "required": "Required before Submission",
       "rules": [
@@ -865,41 +623,4 @@
       ]
     }
   ]
-}</pre>
-</main>
-
-<footer>
-  <div class="foot-row">
-    <span>SPONSORED PROGRAMS, AGREEMENTS, RESEARCH &amp; CONTRACTS (SPARC)</span>
-    <span>SOUTHERN UTAH UNIVERSITY</span>
-  </div>
-</footer>
-
-<script>
-// Copy the JSON, or select it when the clipboard isn't available.
-(function(){
-  var btn = document.querySelector('[data-copy]');
-  var pre = document.getElementById('dictionary');
-  function done(label){
-    btn.textContent = label;
-    setTimeout(function(){ btn.textContent = 'Copy JSON'; }, 2000);
-  }
-  function select(){
-    var range = document.createRange();
-    range.selectNodeContents(pre);
-    var sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-    done('Selected');
-  }
-  btn.addEventListener('click', function(){
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(pre.textContent).then(function(){ done('Copied'); }, select);
-    } else {
-      select();
-    }
-  });
-})();
-</script>
-</body>
-</html>
+}
