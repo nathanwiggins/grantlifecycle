@@ -354,7 +354,7 @@
       "name": "Awarded Date",
       "key": "awarded_date",
       "section": "Award Details",
-      "description": "The date the notice of award was received",
+      "description": "The date the award is fully executed",
       "entry_type": "Date",
       "required": "Required at Award",
       "format": "YYYY-MM-DD",
