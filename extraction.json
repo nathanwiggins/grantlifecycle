@@ -119,7 +119,8 @@
       "section": "Grant Information",
       "description": "A short summary of the project",
       "entry_type": "Free Entry",
-      "required": "Optional"
+      "required": "Optional",
+      "extraction_tip": "The project description is logged in the pre-award workbook. Use that official description; never write your own."
     },
     {
       "name": "Principal Investigator",
@@ -607,7 +608,7 @@
         "Each report with a due date shows on the Calendar in red; a turned-in one shows as done.",
         "BANISTER warns about a report with no due date."
       ],
-      "extraction_tip": "This field lets research administrators see every report for every project on one calendar, so upcoming reports don’t get missed. Finding each required report and its due date may mean reading through the award documents."
+      "extraction_tip": "This field lets research administrators see every report for every project on one calendar, so upcoming reports don’t get missed. Finding each required report and its due date may mean reading through the award documents. Only include reports with a stated or calculable due date."
     },
     {
       "name": "Comments",
