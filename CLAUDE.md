@@ -71,6 +71,10 @@ Unless a request explicitly says otherwise, keep these intact:
 - `plan.html` — the plan for BANISTER, the new SPARC Data system (from the team's whiteboard
   brainstorm). Same design system and same self-contained rules as
   `index.html`. Not linked from the main page — reachable only by direct URL.
+- `extraction.html` — `plan.html`'s Data Dictionary section as JSON, for AI
+  agents that extract grant data. It's a hand-kept copy: whenever the Data
+  Dictionary in `plan.html` changes, update the JSON here in the same commit.
+  Reachable only by direct URL; `plan.html` doesn't link to it.
 - `LifeCycle.md` — the source checklist the page content is drawn from.
 - `README.md` — minimal, not the source of truth for anything.
 - `CLAUDE.md` — this file.

@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BANISTER Data Dictionary JSON — SUU Sponsored Programs</title>
+<meta name="description" content="The BANISTER Data Dictionary as JSON, for AI agents that extract grant data: all 39 fields with their code names, entry types, when each is required, allowed values, rules and extraction tips.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23db0000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Tokens (same as plan.html) ---------- */
+  :root{
+    --bg: #0a0a0c;
+    --surface: #17171d;
+    --surface-2: #1e1e26;
+    --panel: #0f0f13;
+    --border: #2a2a33;
+    --text: #f2f0ee;
+    --text-dim: #9a99a6;
+    --text-faint: #6b6a76;
+    --accent: #db0000;
+    --accent-bright: #ff3b3b;
+    --accent-dim: #6e0000;
+    --accent-wash: rgba(219, 0, 0, 0.12);
+    --on-accent: #ffffff;
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'IBM Plex Sans', -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --radius: 14px;
+    --motion-fast: 0.2s;
+  }
+
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg: #f7f5f2;
+      --surface: #ffffff;
+      --surface-2: #f0eeea;
+      --panel: #efece7;
+      --border: #e3e0da;
+      --text: #18171a;
+      --text-dim: #59565f;
+      --text-faint: #8a8790;
+      --accent: #db0000;
+      --accent-bright: #b40000;
+      --accent-dim: #f6cccc;
+      --accent-wash: rgba(219, 0, 0, 0.07);
+      --on-accent: #ffffff;
+    }
+  }
+
+  *{ box-sizing: border-box; }
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ transition-duration: 0.001ms !important; }
+  }
+
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection{ background: var(--accent); color: #fff; }
+  a{ color: var(--accent-bright); }
+
+  /* ---------- Ambient background ---------- */
+  .field{
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 0%, var(--accent-wash), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 100% 30%, var(--accent-wash), transparent 60%);
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem clamp(1.25rem, 4vw, 3rem);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar .mark{ display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+  .topbar .mark .plate{
+    background: #fff;
+    border-radius: 26px;
+    padding: 1.2rem 2.2rem;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+  .topbar .mark .plate img{ height: 100%; width: auto; display: block; }
+  .topbar .mark span.label{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .nav-pill{
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-dim);
+    background: var(--surface);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--motion-fast), border-color var(--motion-fast);
+  }
+  .nav-pill:hover, .nav-pill:focus-visible{ color: var(--accent-bright); border-color: var(--accent-dim); }
+
+  /* ---------- Page ---------- */
+  main{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem) 6rem;
+  }
+  h1{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    letter-spacing: 0.02em;
+    margin: 0 0 0.75rem;
+  }
+  .intro{ color: var(--text-dim); max-width: 64ch; margin: 0 0 1.75rem; }
+  .intro code{
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    padding: 0.05rem 0.35rem;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  /* ---------- The JSON ---------- */
+  .json-bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+  }
+  .k{
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .copy{
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    cursor: pointer;
+    transition: background var(--motion-fast), border-color var(--motion-fast);
+  }
+  .copy:hover{ background: var(--accent-bright); border-color: var(--accent-bright); }
+  .copy:focus-visible{ outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+  .json{
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 2;
+  }
+  .json:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top: 1px solid var(--border);
+    padding: 2.5rem clamp(1.25rem, 4vw, 3rem) 3rem;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  footer .foot-row{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-faint);
+  }
+
+  @media (max-width: 640px){
+    .topbar{ padding: 0.6rem 1rem; gap: 0.5rem; }
+    .topbar .mark .plate{ height: 40px; padding: 0.4rem 0.7rem; border-radius: 10px; }
+    .topbar .mark span.label{ display: none; }
+    .nav-pill{ font-size: 0.62rem; padding: 0.35rem 0.6rem; }
+    .json{ font-size: 0.72rem; padding: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="field" aria-hidden="true"></div>
+
+<div class="topbar">
+  <a class="mark" href="index.html">
+    <span class="plate"><img src="assets/sparc-logo.png" alt="SUU Sponsored Programs, Agreements, Research & Contracts"></span>
+    <span class="label">SPARC Data Plan</span>
+  </a>
+  <a class="nav-pill" href="plan.html#dictionary">← Data Dictionary</a>
+</div>
+
+<main>
+  <h1>Data Dictionary JSON</h1>
+  <p class="intro">The BANISTER <a href="plan.html#dictionary">Data Dictionary</a> as JSON, for AI agents that extract grant data from proposals and award documents. Each field gives its code name (<code>key</code>), entry type, when a grant needs it, its allowed values and the rules BANISTER checks. Some also carry an <code>extraction_tip</code>.</p>
+
+  <div class="json-bar">
+    <span class="k">39 fields · JSON</span>
+    <button type="button" class="copy" data-copy>Copy JSON</button>
+  </div>
+  <!-- The dictionary as JSON; this is a hand-kept copy of plan.html's Data Dictionary section. -->
+  <pre class="json" id="dictionary" tabindex="0" aria-label="Data Dictionary JSON">{
+  "title": "BANISTER Data Dictionary",
+  "about": "The 39 fields every grant in BANISTER carries, for AI agents that extract grant data from proposals and award documents.",
+  "source": "https://nathanwiggins.github.io/grantlifecycle/plan.html#dictionary",
+  "field_count": 39,
+  "sections": [
+    "ID",
+    "Grant Information",
+    "Proposal Details",
+    "Award Details",
+    "Indirect Costs",
+    "Cost Share",
+    "Collaborators",
+    "Contacts",
+    "Reports",
+    "Comments"
+  ],
+  "entry_types": {
+    "Auto Generated": "BANISTER makes it; nobody types it.",
+    "Pattern": "Typed, and must match a pattern.",
+    "Web URL Link": "A full link that starts with https://.",
+    "Validation": "Picked from a fixed list.",
+    "Free Entry": "Typed freely.",
+    "Limited Entry": "Picked from the Personnel list.",
+    "Auto Fill": "Filled in from other fields.",
+    "Assisted Entry": "Suggested from a list; new values are allowed.",
+    "Date": "A date, YYYY-MM-DD.",
+    "Date, Time &amp; Zone": "A date, a time and a US time zone.",
+    "Date or Ongoing": "A date, or the word Ongoing.",
+    "Currency": "Whole dollars, no cents.",
+    "Percent": "A rate from 0% to 100%, with up to 2 decimal places.",
+    "JSON": "A list of rows, each with the sub-fields shown."
+  },
+  "fields": [
+    {
+      "name": "BANISTER ID",
+      "key": "banister_id",
+      "section": "ID",
+      "description": "The grant's record id. Links, the change log and My Projects all use it.",
+      "entry_type": "Auto Generated",
+      "required": "Set by BANISTER",
+      "format": "BAN- and 8 random letters and digits",
+      "rules": [
+        "Made when the grant is created and never changes."
+      ]
+    },
+    {
+      "name": "Grant Code",
+      "key": "grant_code",
+      "section": "Grant Information",
+      "description": "SPARC Grant Code",
+      "entry_type": "Pattern",
+      "required": "Required to create",
+      "format": "F00000000 · S00000000 · O00000000",
+      "code_parts": {
+        "Prefix": "'F' for federal, 'S' for state, 'O' for private/other",
+        "Digits 1-5": "Department ORG Code",
+        "Digit 6": "Sequence Number (start at 1 and count up)",
+        "Digits 7-8": "Two-Digit Fiscal Year"
+      },
+      "rules": [
+        "F, S or O, then 8 digits.",
+        "BANISTER warns when the letter doesn’t match the Funding Source: F Federal, S State, O Private/Other.",
+        "Two grants may share a code, with a warning; the BANISTER ID keeps them apart."
+      ]
+    },
+    {
+      "name": "URL",
+      "key": "url",
+      "section": "Grant Information",
+      "description": "Google Drive link",
+      "entry_type": "Web URL Link",
+      "required": "Optional",
+      "rules": [
+        "Must be a full link that starts with https://."
+      ]
+    },
+    {
+      "name": "Status",
+      "key": "status",
+      "section": "Grant Information",
+      "description": "Where the grant is in its life.",
+      "entry_type": "Validation",
+      "required": "Set by status moves",
+      "allowed_values": [
+        "In Development",
+        "Submitted",
+        "Selected",
+        "Awarded",
+        "In Closeout",
+        "Completed",
+        "Cancelled",
+        "Denied",
+        "Dormant",
+        "Withdrawn",
+        "Declined",
+        "Terminated"
+      ],
+      "rules": [
+        "Changes only through status moves: the chart’s moves, plus one step back to fix a mistake.",
+        "New grants start at In Development.",
+        "Two moves happen on their own, though anyone can still make them: Submitted to Dormant once the Submission Date is more than a year old, and Awarded to In Closeout once the End Date has passed. Changing that date moves the grant back if it no longer applies."
+      ]
+    },
+    {
+      "name": "Grant Title",
+      "key": "grant_title",
+      "section": "Grant Information",
+      "description": "The grant's name.",
+      "entry_type": "Free Entry",
+      "required": "Required to create"
+    },
+    {
+      "name": "Description",
+      "key": "description",
+      "section": "Grant Information",
+      "description": "A short summary of the project",
+      "entry_type": "Free Entry",
+      "required": "Optional"
+    },
+    {
+      "name": "Principal Investigator",
+      "key": "principal_investigator",
+      "section": "Grant Information",
+      "description": "The lead investigator.",
+      "entry_type": "Limited Entry",
+      "required": "Required to create",
+      "format": "From the Personnel sheet"
+    },
+    {
+      "name": "Co Investigators",
+      "key": "co_investigators",
+      "section": "Grant Information",
+      "description": "Additional investigators listed on the project",
+      "entry_type": "Limited Entry",
+      "required": "Optional",
+      "format": "From the Personnel sheet; a list of names",
+      "extraction_tip": "Not just other senior leadership on the project: a person must be explicitly designated as an investigator to be listed as a co-investigator. Most projects have no co-investigators."
+    },
+    {
+      "name": "Department",
+      "key": "department",
+      "section": "Grant Information",
+      "description": "The investigators' departments.",
+      "entry_type": "Auto Fill",
+      "required": "Required to create",
+      "format": "From the investigators; a list, the PI’s first"
+    },
+    {
+      "name": "Unit",
+      "key": "unit",
+      "section": "Grant Information",
+      "description": "The colleges or divisions those departments belong to.",
+      "entry_type": "Auto Fill",
+      "required": "Required to create",
+      "format": "From the departments; a list",
+      "rules": [
+        "Reports count each grant once, for the PI’s unit."
+      ]
+    },
+    {
+      "name": "Sponsor",
+      "key": "sponsor",
+      "section": "Grant Information",
+      "description": "Who SUU is receiving funds from",
+      "entry_type": "Assisted Entry",
+      "required": "Required to create",
+      "format": "From the Sponsors sheet"
+    },
+    {
+      "name": "Prime Sponsor",
+      "key": "prime_sponsor",
+      "section": "Grant Information",
+      "description": "Only applies when SUU is a subaward. Then, this is the organization that is funding our sponsor (the funder of our funder)",
+      "entry_type": "Assisted Entry",
+      "required": "For a subaward",
+      "format": "From the Sponsors sheet",
+      "rules": [
+        "Shows only when the Funding Type is Subaward, and is then required to create the grant."
+      ]
+    },
+    {
+      "name": "Funding Source",
+      "key": "funding_source",
+      "section": "Grant Information",
+      "description": "Where the money comes from.",
+      "entry_type": "Validation",
+      "required": "Required to create",
+      "allowed_values": [
+        "Federal",
+        "State",
+        "Private/Other"
+      ]
+    },
+    {
+      "name": "Funding Type",
+      "key": "funding_type",
+      "section": "Grant Information",
+      "description": "How the funding reaches SUU",
+      "entry_type": "Validation",
+      "required": "Required to create",
+      "allowed_values": [
+        "Award",
+        "Subaward",
+        "Federal Flow Through"
+      ],
+      "value_meanings": {
+        "Award": "The default type",
+        "Subaward": "Applies when SUU is a subrecipient",
+        "Federal Flow Through": "A special case for State or Other/Private funding that isn't technically a federal grant, but the funds originated from the federal government and passed through a state or other agency first"
+      },
+      "rules": [
+        "Federal Flow Through only when the Funding Source is State or Private/Other."
+      ]
+    },
+    {
+      "name": "Category",
+      "key": "category",
+      "section": "Grant Information",
+      "description": "Corresponds to SUU Program Codes",
+      "entry_type": "Validation",
+      "required": "Required to create",
+      "allowed_values": [
+        "10 - Instruction",
+        "20 - Research",
+        "30 - Public Service",
+        "40 - Academic Support",
+        "42 - Library",
+        "50 - Student Services",
+        "52 - Athletics",
+        "60 - Institutional Support",
+        "80 - Student Financial Aid"
+      ]
+    },
+    {
+      "name": "Location",
+      "key": "location",
+      "section": "Grant Information",
+      "description": "Where the work happens.",
+      "entry_type": "Validation",
+      "required": "Required before Submission",
+      "allowed_values": [
+        "On-Campus",
+        "Off-Campus"
+      ],
+      "rules": [
+        "With a Fully Negotiated Rate, it sets the Indirect Rate: 45% of SWB on campus, 16.3% off campus."
+      ]
+    },
+    {
+      "name": "Due Date",
+      "key": "due_date",
+      "section": "Proposal Details",
+      "description": "When the proposal is due to the sponsor.",
+      "entry_type": "Date, Time &amp; Zone",
+      "required": "Optional",
+      "format": "YYYY-MM-DDThh:mm±hh:mm, for example 2026-12-10T17:00-05:00 for 5 PM Eastern",
+      "rules": [
+        "Shows on the Calendar in blue while the proposal is In Development or Submitted."
+      ]
+    },
+    {
+      "name": "Proposal Identification Number",
+      "key": "proposal_identification_number",
+      "section": "Proposal Details",
+      "description": "ALN/CFDA, etc.",
+      "entry_type": "Free Entry",
+      "required": "Optional"
+    },
+    {
+      "name": "Proposal Type",
+      "key": "proposal_type",
+      "section": "Proposal Details",
+      "description": "Denotes the nature of the proposal",
+      "entry_type": "Validation",
+      "required": "Required before Submission",
+      "allowed_values": [
+        "New Proposal",
+        "Non-Competing Continuation",
+        "Renewal",
+        "Resubmission",
+        "Preliminary Proposal"
+      ],
+      "value_meanings": {
+        "New Proposal": "Default option",
+        "Non-Competing Continuation": "Continuation of an existing grant that is submitted as a formality and almost guaranteed to be funded",
+        "Renewal": "Continuation of an existing grant that is submitted competitively against other proposals",
+        "Resubmission": "Another attempt on a previously-submitted, but revised proposal",
+        "Preliminary Proposal": "Prospectus, white paper, or intent to submit"
+      }
+    },
+    {
+      "name": "Submission Date",
+      "key": "submission_date",
+      "section": "Proposal Details",
+      "description": "The date the grant was submitted",
+      "entry_type": "Date",
+      "required": "Required before Submission",
+      "format": "YYYY-MM-DD",
+      "rules": [
+        "Places the proposal in a reporting period."
+      ]
+    },
+    {
+      "name": "Amount Requested",
+      "key": "amount_requested",
+      "section": "Proposal Details",
+      "description": "What the proposal asks for.",
+      "entry_type": "Currency",
+      "required": "Required before Submission"
+    },
+    {
+      "name": "Fund Number",
+      "key": "fund_number",
+      "section": "Award Details",
+      "description": "6-Digit Banner Fund Number",
+      "entry_type": "Pattern",
+      "required": "Required at Award",
+      "format": "100000 · 200000 · 300000",
+      "first_digit_by_funding_source": {
+        "Federal": "1",
+        "State": "2",
+        "Private/Other": "3"
+      },
+      "rules": [
+        "6 digits that start with 1, 2 or 3.",
+        "BANISTER warns when the first digit doesn’t match the Funding Source: 1 Federal, 2 State, 3 Private/Other."
+      ]
+    },
+    {
+      "name": "Award Identification Number",
+      "key": "award_identification_number",
+      "section": "Award Details",
+      "description": "Award number - format varies by sponsor",
+      "entry_type": "Free Entry",
+      "required": "Optional"
+    },
+    {
+      "name": "Prime Award Identification Number",
+      "key": "prime_award_identification_number",
+      "section": "Award Details",
+      "description": "Only applies when SUU is a subaward. Then, this is the award number given to OUR sponsor from THEIR sponsor - format varies by sponsor",
+      "entry_type": "Free Entry",
+      "required": "Optional",
+      "rules": [
+        "Shows only once the grant has a Prime Sponsor."
+      ]
+    },
+    {
+      "name": "Awarded Date",
+      "key": "awarded_date",
+      "section": "Award Details",
+      "description": "The date the notice of award was received",
+      "entry_type": "Date",
+      "required": "Required at Award",
+      "format": "YYYY-MM-DD",
+      "rules": [
+        "Places the award in a reporting period.",
+        "BANISTER warns when it’s before the Submission Date."
+      ]
+    },
+    {
+      "name": "Amount Awarded",
+      "key": "amount_awarded",
+      "section": "Award Details",
+      "description": "The amount initially awarded to SUU from the sponsor. If the award is broken up in pieces, this is the first initial piece - additional pieces should be recorded as modifications.",
+      "entry_type": "Currency",
+      "required": "Required at Award"
+    },
+    {
+      "name": "Start Date",
+      "key": "start_date",
+      "section": "Award Details",
+      "description": "First day of the grant's period of performance",
+      "entry_type": "Date",
+      "required": "Required at Award",
+      "format": "YYYY-MM-DD"
+    },
+    {
+      "name": "End Date",
+      "key": "end_date",
+      "section": "Award Details",
+      "description": "Last day of the grant's period of performance (set to \"Ongoing\" if there is no defined end date)",
+      "entry_type": "Date or Ongoing",
+      "required": "Required at Award",
+      "format": "YYYY-MM-DD, or Ongoing",
+      "rules": [
+        "Never before the Start Date.",
+        "Shows on the Calendar in yellow, unless it’s Ongoing.",
+        "Post-Award cards show an end badge from 120 days out."
+      ]
+    },
+    {
+      "name": "Modifications",
+      "key": "modifications",
+      "section": "Award Details",
+      "description": "Changes to the award amount after the initial award. Record only the ADDITIONAL portion received for each modification.",
+      "entry_type": "JSON",
+      "required": "Optional",
+      "row_fields": [
+        {
+          "key": "date"
+        },
+        {
+          "key": "amount"
+        },
+        {
+          "key": "note"
+        }
+      ]
+    },
+    {
+      "name": "Indirect Base",
+      "key": "indirect_base",
+      "section": "Indirect Costs",
+      "description": "The base that is used to calculate indirect costs. SUU default is SWB.",
+      "entry_type": "Validation",
+      "required": "Required before Submission",
+      "allowed_values": [
+        "Salaries, Wages, and Benefits (SWB)",
+        "Modified Total Direct Costs (MTDC)",
+        "Total Direct Costs (TDC)",
+        "Total Administrative Costs (TAC)",
+        "Other"
+      ],
+      "rules": [
+        "The Indirect Description sets and locks it: SWB for Fully Negotiated Rate, Other for Unallowable and Not Applicable. The other descriptions leave it free."
+      ]
+    },
+    {
+      "name": "Indirect Rate",
+      "key": "indirect_rate",
+      "section": "Indirect Costs",
+      "description": "The indirect (F&amp;A) rate.",
+      "entry_type": "Percent",
+      "required": "Required before Submission",
+      "rules": [
+        "From 0% to 100%, with up to 2 decimal places.",
+        "The Indirect Description sets and locks it: Fully Negotiated Rate is 45% on campus or 16.3% off campus, following Location; Unallowable and Not Applicable are 0%. The other descriptions leave it free."
+      ]
+    },
+    {
+      "name": "Indirect Description",
+      "key": "indirect_description",
+      "section": "Indirect Costs",
+      "description": "The story behind the indirect cost rate and base",
+      "entry_type": "Validation",
+      "required": "Required before Submission",
+      "allowed_values": [
+        "Fully Negotiated Rate",
+        "Sponsor Allowed Rate",
+        "Limited Rate",
+        "Unallowable",
+        "Not Applicable"
+      ],
+      "value_meanings": {
+        "Fully Negotiated Rate": "Default option. SUU was allowed to use its full rate with no limitations.",
+        "Sponsor Allowed Rate": "The sponsor limited SUU in what indirect rate or base could be applied.",
+        "Limited Rate": "SUU limited itself in what indirect rate or base was applied.",
+        "Unallowable": "The sponsor does not allow indirect costs."
+      },
+      "rules": [
+        "Picked before the Indirect Base and Rate, which it can set and lock.",
+        "Fully Negotiated Rate reads as Fully Negotiated Rate (On Campus) or (Off Campus), following Location."
+      ]
+    },
+    {
+      "name": "Cost Share Type",
+      "key": "cost_share_type",
+      "section": "Cost Share",
+      "description": "Applies when SUU uses its own resources for part of the project cost",
+      "entry_type": "Validation",
+      "required": "Required before Submission",
+      "allowed_values": [
+        "Not Required",
+        "Mandatory Committed",
+        "Voluntary Committed",
+        "Voluntary Uncommitted"
+      ],
+      "value_meanings": {
+        "Not Required": "The default option.",
+        "Mandatory Committed": "Required by the sponsor. SUU committed to a specific dollar value.",
+        "Voluntary Committed": "Not technically required by the sponsor. SUU committed to a specific dollar value anyway.",
+        "Voluntary Uncommitted": "Not required by the sponsor. SUU vaguely committed its own support to the project. 0 dollar value."
+      }
+    },
+    {
+      "name": "Matching Type",
+      "key": "matching_type",
+      "section": "Cost Share",
+      "description": "What form SUU's cost-share takes",
+      "entry_type": "Validation",
+      "required": "When there is cost share",
+      "allowed_values": [
+        "Cash",
+        "In-Kind",
+        "Effort",
+        "Combination",
+        "Other"
+      ],
+      "value_meanings": {
+        "Cash": "Actual money from another fund",
+        "In-Kind": "Services that aren't money, but that can be valued",
+        "Effort": "Labor services that can be valued, such as a person's time"
+      },
+      "rules": [
+        "Required before Submission when the Cost Share Type is anything but Not Required."
+      ]
+    },
+    {
+      "name": "Cost Share Amount",
+      "key": "cost_share_amount",
+      "section": "Cost Share",
+      "description": "How much SUU shares.",
+      "entry_type": "Currency",
+      "required": "When there is cost share",
+      "rules": [
+        "Required before Submission when the Cost Share Type is anything but Not Required."
+      ]
+    },
+    {
+      "name": "External Collaborators",
+      "key": "external_collaborators",
+      "section": "Collaborators",
+      "description": "Includes subawards or contractors",
+      "entry_type": "JSON",
+      "required": "Optional",
+      "row_fields": [
+        {
+          "key": "name"
+        },
+        {
+          "key": "type",
+          "allowed_values": [
+            "subaward",
+            "contractor",
+            "other"
+          ]
+        },
+        {
+          "key": "amount"
+        },
+        {
+          "key": "note"
+        }
+      ],
+      "extraction_tip": "Only designated subawards or contractors, not every associated entity."
+    },
+    {
+      "name": "Contacts",
+      "key": "contacts",
+      "section": "Contacts",
+      "description": "Program officers, directors, or managers at the sponsor level, financial contacts, programmatic contacts, etc.",
+      "entry_type": "JSON",
+      "required": "Optional",
+      "row_fields": [
+        {
+          "key": "name"
+        },
+        {
+          "key": "email"
+        },
+        {
+          "key": "description"
+        }
+      ],
+      "rules": [
+        "BANISTER warns about an email that doesn’t look right."
+      ]
+    },
+    {
+      "name": "Reports",
+      "key": "reports",
+      "section": "Reports",
+      "description": "Reports the sponsor requires and their due dates. Includes progress and financial reports",
+      "entry_type": "JSON",
+      "required": "Optional",
+      "row_fields": [
+        {
+          "key": "name"
+        },
+        {
+          "key": "type",
+          "allowed_values": [
+            "progress",
+            "financial",
+            "other"
+          ]
+        },
+        {
+          "key": "due_date"
+        },
+        {
+          "key": "submission_date"
+        },
+        {
+          "key": "note"
+        }
+      ],
+      "rules": [
+        "Each report with a due date shows on the Calendar in red; a turned-in one shows as done.",
+        "BANISTER warns about a report with no due date."
+      ],
+      "extraction_tip": "This field lets research administrators see every report for every project on one calendar, so upcoming reports don’t get missed. Finding each required report and its due date may mean reading through the award documents."
+    },
+    {
+      "name": "Comments",
+      "key": "comments",
+      "section": "Comments",
+      "description": "Notes from the SPARC team.",
+      "entry_type": "JSON",
+      "required": "Optional",
+      "row_fields": [
+        {
+          "key": "name"
+        },
+        {
+          "key": "date"
+        },
+        {
+          "key": "comment"
+        }
+      ]
+    }
+  ]
+}</pre>
+</main>
+
+<footer>
+  <div class="foot-row">
+    <span>SPONSORED PROGRAMS, AGREEMENTS, RESEARCH &amp; CONTRACTS (SPARC)</span>
+    <span>SOUTHERN UTAH UNIVERSITY</span>
+  </div>
+</footer>
+
+<script>
+// Copy the JSON, or select it when the clipboard isn't available.
+(function(){
+  var btn = document.querySelector('[data-copy]');
+  var pre = document.getElementById('dictionary');
+  function done(label){
+    btn.textContent = label;
+    setTimeout(function(){ btn.textContent = 'Copy JSON'; }, 2000);
+  }
+  function select(){
+    var range = document.createRange();
+    range.selectNodeContents(pre);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    done('Selected');
+  }
+  btn.addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(pre.textContent).then(function(){ done('Copied'); }, select);
+    } else {
+      select();
+    }
+  });
+})();
+</script>
+</body>
+</html>
