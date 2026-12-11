@@ -32,7 +32,8 @@
     "JSON": "A list of rows, each with the sub-fields shown."
   },
   "extraction_tips": {
-    "Blank fields": "Leave a field with no value truly blank: an empty cell, never “blank”, “[]”, “N/A”, “none” or another stand-in. That goes for list fields too."
+    "Blank fields": "Leave a field with no value truly blank: an empty cell, never “blank”, “[]”, “N/A”, “none” or another stand-in. That goes for list fields too.",
+    "High-stakes fields": "Fields marked High stakes matter most: a wrong value there does the most harm. Check each against the document it comes from, and when documents disagree on one, give both values and their sources, because the user may need to decide. A disagreement on any other field matters less."
   },
   "fields": [
     {
@@ -76,7 +77,8 @@
       "required": "Optional",
       "rules": [
         "Must be a full link that starts with https://."
-      ]
+      ],
+      "high_stakes": true
     },
     {
       "name": "Status",
@@ -129,7 +131,8 @@
       "description": "The lead investigator.",
       "entry_type": "Limited Entry",
       "required": "Required to create",
-      "format": "From the Personnel sheet"
+      "format": "From the Personnel sheet",
+      "high_stakes": true
     },
     {
       "name": "Co Investigators",
@@ -139,7 +142,8 @@
       "entry_type": "Limited Entry",
       "required": "Optional",
       "format": "From the Personnel sheet; a list of names",
-      "extraction_tip": "Not just other senior leadership on the project: a person must be explicitly designated as an investigator to be listed as a co-investigator. Most projects have no co-investigators."
+      "extraction_tip": "Not just other senior leadership on the project: a person must be explicitly designated as an investigator to be listed as a co-investigator. Most projects have no co-investigators.",
+      "high_stakes": true
     },
     {
       "name": "Department",
@@ -194,7 +198,9 @@
         "Federal",
         "State",
         "Private/Other"
-      ]
+      ],
+      "extraction_tip": "Three fields should agree on this: the Grant Code’s letter (F Federal, S State, O Private/Other), the Funding Source and the Fund Number’s first digit (1 Federal, 2 State, 3 Private/Other). If they don’t, mark the Funding Source uncertain and say which ones disagree.",
+      "high_stakes": true
     },
     {
       "name": "Funding Type",
@@ -215,7 +221,8 @@
       },
       "rules": [
         "Federal Flow Through only when the Funding Source is State or Private/Other."
-      ]
+      ],
+      "high_stakes": true
     },
     {
       "name": "Category",
@@ -234,7 +241,8 @@
         "52 - Athletics",
         "60 - Institutional Support",
         "80 - Student Financial Aid"
-      ]
+      ],
+      "high_stakes": true
     },
     {
       "name": "Location",
@@ -305,7 +313,8 @@
       "rules": [
         "Places the proposal in a reporting period."
       ],
-      "extraction_tip": "Often not recorded in the grant files. Use the smartgrantlookup skill to find it in our saved spreadsheet."
+      "extraction_tip": "Often not recorded in the grant files. Use the smartgrantlookup skill to find it in our saved spreadsheet.",
+      "high_stakes": true
     },
     {
       "name": "Amount Requested",
@@ -313,7 +322,8 @@
       "section": "Proposal Details",
       "description": "What the proposal asks for.",
       "entry_type": "Currency",
-      "required": "Required before Submission"
+      "required": "Required before Submission",
+      "high_stakes": true
     },
     {
       "name": "Fund Number",
@@ -331,7 +341,8 @@
       "rules": [
         "6 digits that start with 1, 2 or 3.",
         "BANISTER warns when the first digit doesn’t match the Funding Source: 1 Federal, 2 State, 3 Private/Other."
-      ]
+      ],
+      "high_stakes": true
     },
     {
       "name": "Award Identification Number",
@@ -364,7 +375,8 @@
         "Places the award in a reporting period.",
         "BANISTER warns when it’s before the Submission Date."
       ],
-      "extraction_tip": "SPARC is NOTORIOUSLY bad at tracking this field because there’s no clear convention. Use the date the award is fully executed."
+      "extraction_tip": "SPARC is NOTORIOUSLY bad at tracking this field because there’s no clear convention. Use the date the award is fully executed.",
+      "high_stakes": true
     },
     {
       "name": "Amount Awarded",
@@ -372,7 +384,8 @@
       "section": "Award Details",
       "description": "The amount initially awarded to SUU from the sponsor. If the award is broken up in pieces, this is the first initial piece - additional pieces should be recorded as modifications.",
       "entry_type": "Currency",
-      "required": "Required at Award"
+      "required": "Required at Award",
+      "high_stakes": true
     },
     {
       "name": "Start Date",
@@ -381,7 +394,8 @@
       "description": "First day of the grant's period of performance",
       "entry_type": "Date",
       "required": "Required at Award",
-      "format": "YYYY-MM-DD"
+      "format": "YYYY-MM-DD",
+      "high_stakes": true
     },
     {
       "name": "End Date",
@@ -395,7 +409,8 @@
         "Never before the Start Date.",
         "Shows on the Calendar in yellow, unless it’s Ongoing.",
         "Post-Award cards show an end badge from 120 days out."
-      ]
+      ],
+      "high_stakes": true
     },
     {
       "name": "Modifications",
@@ -414,7 +429,8 @@
         {
           "key": "note"
         }
-      ]
+      ],
+      "high_stakes": true
     },
     {
       "name": "Indirect Base",
@@ -432,7 +448,8 @@
       ],
       "rules": [
         "The Indirect Description sets and locks it: SWB for Fully Negotiated Rate, Other for Unallowable and Not Applicable. The other descriptions leave it free."
-      ]
+      ],
+      "high_stakes": true
     },
     {
       "name": "Indirect Rate",
@@ -444,7 +461,8 @@
       "rules": [
         "From 0% to 100%, with up to 2 decimal places.",
         "The Indirect Description sets and locks it: Fully Negotiated Rate is 45% on campus or 16.3% off campus, following Location; Unallowable and Not Applicable are 0%. The other descriptions leave it free."
-      ]
+      ],
+      "high_stakes": true
     },
     {
       "name": "Indirect Description",
@@ -469,7 +487,8 @@
       "rules": [
         "Picked before the Indirect Base and Rate, which it can set and lock.",
         "Fully Negotiated Rate reads as Fully Negotiated Rate (On Campus) or (Off Campus), following Location."
-      ]
+      ],
+      "high_stakes": true
     },
     {
       "name": "Cost Share Type",
@@ -489,7 +508,8 @@
         "Mandatory Committed": "Required by the sponsor. SUU committed to a specific dollar value.",
         "Voluntary Committed": "Not technically required by the sponsor. SUU committed to a specific dollar value anyway.",
         "Voluntary Uncommitted": "Not required by the sponsor. SUU vaguely committed its own support to the project. 0 dollar value."
-      }
+      },
+      "high_stakes": true
     },
     {
       "name": "Matching Type",
@@ -512,7 +532,8 @@
       },
       "rules": [
         "Required before Submission when the Cost Share Type is anything but Not Required."
-      ]
+      ],
+      "high_stakes": true
     },
     {
       "name": "Cost Share Amount",
@@ -523,7 +544,8 @@
       "required": "When there is cost share",
       "rules": [
         "Required before Submission when the Cost Share Type is anything but Not Required."
-      ]
+      ],
+      "high_stakes": true
     },
     {
       "name": "External Collaborators",
@@ -551,7 +573,8 @@
           "key": "note"
         }
       ],
-      "extraction_tip": "Only designated subawards or contractors, not every associated entity."
+      "extraction_tip": "Only designated subawards or contractors, not every associated entity.",
+      "high_stakes": true
     },
     {
       "name": "Contacts",
