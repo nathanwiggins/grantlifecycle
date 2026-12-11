@@ -76,6 +76,9 @@ Unless a request explicitly says otherwise, keep these intact:
   hand-kept copy: whenever the Data Dictionary in `plan.html` changes,
   update it in the same commit. Reachable only by direct URL; `plan.html`
   doesn't link to it.
+- `changelog.html` — a celebratory list of the week's BANISTER improvements, written by hand from
+  the banister repo's commits in plain words (that repo is private, so no links to it). Same
+  design system and self-contained rules. Linked from `plan.html`'s top bar as "What's new".
 - `LifeCycle.md` — the source checklist the page content is drawn from.
 - `README.md` — minimal, not the source of truth for anything.
 - `CLAUDE.md` — this file.

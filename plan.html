@@ -158,6 +158,7 @@
     white-space: nowrap;
     transition: color var(--motion-fast), border-color var(--motion-fast);
   }
+  .nav-pills{ display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
   .nav-pill:hover,
   .nav-pill:focus-visible{
     color: var(--accent-bright);
@@ -1355,7 +1356,10 @@
     <span class="plate"><img src="assets/sparc-logo.png" alt="SUU Sponsored Programs, Agreements, Research & Contracts"></span>
     <span class="label">SPARC Data Plan</span>
   </a>
-  <a class="nav-pill" href="index.html">← Life Cycle Map</a>
+  <div class="nav-pills">
+    <a class="nav-pill" href="changelog.html">What's new</a>
+    <a class="nav-pill" href="index.html">← Life Cycle Map</a>
+  </div>
 </div>
 
 <section class="name-block" aria-labelledby="name-eyebrow">

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BANISTER Changelog — SUU Sponsored Programs</title>
+<meta name="description" content="Every improvement that landed in BANISTER, the new SPARC Data system, from December 4 to 11, 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23db0000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Tokens (the same as plan.html) ---------- */
+  :root{
+    --bg: #0a0a0c;
+    --bg-raise: #131318;
+    --surface: #17171d;
+    --surface-2: #1e1e26;
+    --border: #2a2a33;
+    --text: #f2f0ee;
+    --text-dim: #9a99a6;
+    --text-faint: #6b6a76;
+    --accent: #db0000;
+    --accent-bright: #ff3b3b;
+    --accent-dim: #6e0000;
+    --accent-wash: rgba(219, 0, 0, 0.12);
+    --glow: rgba(255, 59, 59, 0.55);
+    --bolt-core: #ffffff;
+    --flash-core: rgba(255, 255, 255, 0.22);
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'IBM Plex Sans', -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --radius: 14px;
+    --motion-fast: 0.2s;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg: #f7f5f2;
+      --bg-raise: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f0eeea;
+      --border: #e3e0da;
+      --text: #18171a;
+      --text-dim: #59565f;
+      --text-faint: #8a8790;
+      --accent-bright: #b40000;
+      --accent-dim: #f6cccc;
+      --accent-wash: rgba(219, 0, 0, 0.07);
+      --glow: rgba(219, 0, 0, 0.35);
+      --flash-core: rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  *{ box-sizing: border-box; }
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection{ background: var(--accent); color: #fff; }
+  a{ color: var(--accent-bright); }
+
+  /* ---------- Ambient background ---------- */
+  .field{
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 0%, var(--accent-wash), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 100% 30%, var(--accent-wash), transparent 60%);
+  }
+  .field::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.35;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 75%);
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem clamp(1.25rem, 4vw, 3rem);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar .mark{ display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+  .topbar .mark .plate{
+    background: #fff;
+    border-radius: 18px;
+    padding: 0.7rem 1.4rem;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+  .topbar .mark .plate img{ height: 100%; width: auto; display: block; }
+  .topbar .mark span.label{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .nav-pill{
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-dim);
+    background: var(--surface);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--motion-fast), border-color var(--motion-fast);
+  }
+  .nav-pill:hover, .nav-pill:focus-visible{ color: var(--accent-bright); border-color: var(--accent-dim); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 4vw, 3rem) clamp(2rem, 5vw, 3rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 300px);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    margin: 0 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .eyebrow::before{ content: ""; width: 28px; height: 1px; background: var(--accent); }
+  .hero h1{
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.3rem, 6vw, 4.2rem);
+    line-height: 1.04;
+    margin: 0 0 1.1rem;
+    text-wrap: balance;
+  }
+  .hero h1 em{ font-style: normal; color: var(--accent); }
+  .lede{ font-size: 1.08rem; color: var(--text-dim); max-width: 58ch; margin: 0 0 2rem; }
+  .stat-row{ display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .stat-chip{
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    min-width: 118px;
+  }
+  .stat-chip b{ font-family: var(--font-display); font-size: 1.5rem; color: var(--accent-bright); font-variant-numeric: tabular-nums; }
+  .stat-chip span{ font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+
+  /* ---------- The bolt: it strikes when the page opens, and again when clicked ---------- */
+  .strike{
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: inherit;
+  }
+  .strike:focus-visible{ outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 50%; }
+  .strike svg{ width: 100%; height: 100%; overflow: visible; }
+  .strike .ring{ fill: none; stroke: var(--border); stroke-width: 1.5; }
+  .strike .halo{ fill: var(--accent-wash); }
+  .strike .bolt-glow{ fill: none; stroke: var(--accent-bright); stroke-width: 9; stroke-linejoin: round; filter: blur(6px); opacity: 0.75; }
+  .strike .bolt-body{ fill: var(--accent); stroke: var(--bolt-core); stroke-width: 2; stroke-linejoin: round; }
+  .strike .flash{
+    position: absolute;
+    inset: -20%;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--flash-core), transparent 65%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .strike.go .bolt-body, .strike.go .bolt-glow{ animation: draw 0.9s cubic-bezier(.2,.8,.2,1) both; }
+  .strike.go .flash{ animation: flash 0.9s ease-out 0.35s both; }
+  .strike.go .halo{ animation: swell 1.2s ease-out 0.35s both; }
+  @keyframes draw{
+    0%{ stroke-dasharray: 520; stroke-dashoffset: 520; fill-opacity: 0; }
+    55%{ stroke-dashoffset: 0; fill-opacity: 0; }
+    70%{ fill-opacity: 1; }
+    100%{ stroke-dasharray: 520; stroke-dashoffset: 0; fill-opacity: 1; }
+  }
+  @keyframes flash{ 0%{ opacity: 0; } 15%{ opacity: 1; } 100%{ opacity: 0; } }
+  @keyframes swell{ 0%{ transform: scale(0.6); opacity: 0; } 30%{ opacity: 1; } 100%{ transform: scale(1); opacity: 1; } }
+  .strike .halo{ transform-origin: 150px 150px; }
+  .strike-hint{ font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); text-align: center; margin: 0.6rem 0 0; }
+
+  /* ---------- The week, one day at a time ---------- */
+  .week{ max-width: 1180px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem) 3rem; }
+  .day{
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding: 2.25rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .day-h{ position: relative; }
+  .day-h .dow{ font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; margin: 0; letter-spacing: 0.02em; }
+  .day-h .date{ font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); margin: 0.2rem 0 0.6rem; }
+  .day-h .count{
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    border: 1px solid var(--accent-dim);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+  }
+  .day-h .theme{ font-size: 0.88rem; color: var(--text-faint); margin: 0.8rem 0 0; max-width: 22ch; }
+  .items{ display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.9rem; list-style: none; margin: 0; padding: 0; }
+  .item{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.05rem 1.15rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    transition: border-color var(--motion-fast), transform var(--motion-fast);
+  }
+  .item:hover{ border-color: var(--accent-dim); transform: translateY(-2px); }
+  .item h3{ font-family: var(--font-body); font-weight: 600; font-size: 1.02rem; line-height: 1.35; margin: 0; }
+  .item p{ margin: 0; color: var(--text-dim); font-size: 0.93rem; }
+  .item .ref{ margin-top: auto; padding-top: 0.4rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-faint); letter-spacing: 0.04em; }
+  .item.big{
+    grid-column: 1 / -1;
+    border-color: var(--accent-dim);
+    background: linear-gradient(135deg, var(--accent-wash), transparent 70%), var(--surface);
+    padding: 1.3rem 1.4rem 1.2rem;
+  }
+  .item.big h3{ font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.01em; }
+  .item.big p{ font-size: 1rem; max-width: 70ch; }
+
+  /* Tags tell the kind of change by weight and shade, keeping red as the only accent. */
+  .tag{ font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; display: flex; align-items: center; gap: 0.4rem; }
+  .tag svg{ width: 12px; height: 12px; }
+  .tag.new{ color: var(--accent-bright); font-weight: 500; }
+  .tag.better{ color: var(--text); }
+  .tag.fixed{ color: var(--text-dim); }
+  .tag.behind{ color: var(--text-faint); }
+
+  /* ---------- Thanks ---------- */
+  .thanks{
+    max-width: 1180px;
+    margin: 0 auto 4rem;
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
+  }
+  .thanks-card{
+    border: 1px solid var(--accent-dim);
+    border-radius: var(--radius);
+    background: linear-gradient(120deg, var(--accent-wash), transparent 60%), var(--surface);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .thanks-card h2{ font-family: var(--font-display); font-weight: 700; font-size: clamp(1.3rem, 3vw, 1.8rem); margin: 0 0 0.4rem; }
+  .thanks-card p{ margin: 0; color: var(--text-dim); max-width: 60ch; }
+  .thanks-card .big-n{ font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 7vw, 4rem); color: var(--accent); line-height: 1; }
+  .thanks-card .big-n small{ display: block; font-family: var(--font-mono); font-weight: 400; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); margin-top: 0.4rem; }
+
+  /* ---------- Footer (the same as plan.html) ---------- */
+  footer{ border-top: 1px solid var(--border); padding: 2.5rem clamp(1.25rem, 4vw, 3rem) 3rem; max-width: 1080px; margin: 0 auto; }
+  footer .foot-row{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-faint); }
+  .foot-credit{ display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-faint); }
+  .foot-credit img{ height: 28px; width: auto; }
+
+  /* ---------- Phone width ---------- */
+  @media (max-width: 760px){
+    .topbar .mark .plate{ height: 52px; padding: 0.5rem 1rem; border-radius: 14px; }
+    .topbar .mark span.label{ display: none; }
+    .hero{ grid-template-columns: 1fr; }
+    .hero-side{ max-width: 200px; margin: 0 auto; order: -1; }
+    .day{ grid-template-columns: 1fr; padding: 1.75rem 0; }
+    .day-h .theme{ max-width: none; }
+  }
+</style>
+</head>
+<body>
+<div class="field" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+</svg>
+
+<div class="topbar">
+  <a class="mark" href="plan.html">
+    <span class="plate"><img src="assets/sparc-logo.png" alt="SUU Sponsored Programs, Agreements, Research & Contracts"></span>
+    <span class="label">BANISTER Changelog</span>
+  </a>
+  <a class="nav-pill" href="plan.html">← SPARC Data Plan</a>
+</div>
+
+<header class="hero">
+  <div>
+    <p class="eyebrow">The last 7 days · Dec 4 – 11, 2026</p>
+    <h1>A week of <em>lightning</em></h1>
+    <p class="lede">Everything that landed in BANISTER this week, from a full rework after alpha testing to statuses that move themselves and grants that come in straight from their files. Each one started as a note from someone who tried it and wanted it better.</p>
+    <div class="stat-row">
+      <div class="stat-chip"><b data-count="22">22</b><span>Improvements</span></div>
+      <div class="stat-chip"><b data-count="38">38</b><span>Issues closed</span></div>
+      <div class="stat-chip"><b data-count="26">26</b><span>Commits</span></div>
+    </div>
+  </div>
+  <div class="hero-side">
+    <button type="button" class="strike" id="strike" aria-label="Strike the bolt again">
+      <span class="flash"></span>
+      <svg viewBox="0 0 300 300" aria-hidden="true">
+        <circle class="halo" cx="150" cy="150" r="118"/>
+        <circle class="ring" cx="150" cy="150" r="132"/>
+        <path class="bolt-glow" d="M168 38L84 166h58l-14 96 88-136h-58l10-88z"/>
+        <path class="bolt-body" d="M168 38L84 166h58l-14 96 88-136h-58l10-88z"/>
+      </svg>
+    </button>
+    <p class="strike-hint">Click the bolt</p>
+  </div>
+</header>
+
+<main class="week">
+
+  <section class="day" aria-labelledby="d11">
+    <div class="day-h">
+      <p class="dow" id="d11">Friday</p>
+      <p class="date">Dec 11, 2026</p>
+      <span class="count">5 changes</span>
+      <p class="theme">Tester fixes, and one command for bringing grants in.</p>
+    </div>
+    <ul class="items">
+      <li class="item big">
+        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+        <h3>Never lose your work</h3>
+        <p>A new proposal in progress, or unsaved edits to any grant, now stay in your browser. Reload, close the tab or wander off to another page, and BANISTER picks up right where you left off. Save or Cancel clears it.</p>
+        <span class="ref">Issue #46</span>
+      </li>
+      <li class="item">
+        <span class="tag fixed"><svg><use href="#i-check"/></svg>Fixed</span>
+        <h3>No more accidental nudges</h3>
+        <p>Money and rate boxes lost their tiny arrows, so a stray click or scroll can't move an amount by a dollar. Type $1,250,000 or 45% and it just works.</p>
+        <span class="ref">Issue #53</span>
+      </li>
+      <li class="item">
+        <span class="tag fixed"><svg><use href="#i-check"/></svg>Fixed</span>
+        <h3>Dates that make sense</h3>
+        <p>Date boxes stop at a 4-digit year, and impossible dates like 02/30/2025 or 02/29/20244 are turned away, on the page and on the server.</p>
+        <span class="ref">Issue #42</span>
+      </li>
+      <li class="item">
+        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+        <h3>/data-entry</h3>
+        <p>One command brings existing grants into BANISTER from their Grant Codes. It checks it has what it needs before it starts, reads the files, then imports.</p>
+        <span class="ref">Grant import</span>
+      </li>
+      <li class="item">
+        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
+        <h3>Asks instead of guessing</h3>
+        <p>When a grant's files leave a high-stakes value in doubt, the extractor asks a person rather than picking one.</p>
+        <span class="ref">Grant import</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="day" aria-labelledby="d10">
+    <div class="day-h">
+      <p class="dow" id="d10">Thursday</p>
+      <p class="date">Dec 10, 2026</p>
+      <span class="count">3 changes</span>
+      <p class="theme">Real grants, ready to come in.</p>
+    </div>
+    <ul class="items">
+      <li class="item big">
+        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+        <h3>Grants come in from their files</h3>
+        <p>Two independent readers go through each grant's files in SPARC's shared drive, a review settles anywhere they differ, and every value is checked against the Data Dictionary and BANISTER's own rules before it's imported.</p>
+        <span class="ref">Pull request #56</span>
+      </li>
+      <li class="item">
+        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
+        <h3>Awarded Date, defined</h3>
+        <p>It's the date the award is fully executed, so everyone records the same day.</p>
+        <span class="ref">Pull request #55</span>
+      </li>
+      <li class="item">
+        <span class="tag behind"><svg><use href="#i-gear"/></svg>Behind the scenes</span>
+        <h3>The Dictionary, for agents</h3>
+        <p>The Data Dictionary is now published as plain JSON for AI agents, kept in step with the map.</p>
+        <span class="ref">Project map</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="day" aria-labelledby="d8">
+    <div class="day-h">
+      <p class="dow" id="d8">Tuesday</p>
+      <p class="date">Dec 8, 2026</p>
+      <span class="count">12 changes</span>
+      <p class="theme">Alpha-testing day: the big rework, and the rules that keep grants right.</p>
+    </div>
+    <ul class="items">
+      <li class="item big">
+        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
+        <h3>Rebuilt from alpha testing</h3>
+        <p>Pre-Award, Post-Award and the Grant Data View were reworked around testers' feedback: views by status, sorting, New proposal and New award, required-field checks, a cleaner History and the status-move animation.</p>
+        <span class="ref">Alpha feedback</span>
+      </li>
+      <li class="item big">
+        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+        <h3>Statuses that move themselves</h3>
+        <p>A Submitted proposal goes Dormant after a year with no word, and an award moves to In Closeout once its End Date passes. Change the date and the grant moves back. Anyone can still make these moves by hand; now nobody has to.</p>
+        <span class="ref">Statuses</span>
+      </li>
+      <li class="item">
+        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+        <h3>Lightning for Submitted</h3>
+        <p>The lightning strike now celebrates a submission too, alongside Awarded and Completed.</p>
+        <span class="ref">Small touches</span>
+      </li>
+      <li class="item">
+        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
+        <h3>Required fields stay filled</h3>
+        <p>A save can't empty a field the grant's status needs.</p>
+        <span class="ref">Data rules</span>
+      </li>
+      <li class="item">
+        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
+        <h3>Smarter money and indirects</h3>
+        <p>Whole dollars, rates to two decimals, and the Indirect Description sets the base and rate: Fully Negotiated Rate locks to 45% on campus or 16.3% off campus.</p>
+        <span class="ref">Data rules</span>
+      </li>
+      <li class="item">
+        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
+        <h3>Fields that show when they apply</h3>
+        <p>Prime Sponsor only for subawards, its award number only once there's a prime sponsor, and Federal Flow Through only for non-federal money. Funding Source and Type now come first.</p>
+        <span class="ref">Grant Data View</span>
+      </li>
+      <li class="item">
+        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+        <h3>Comments as a conversation</h3>
+        <p>A real thread with a box to post, and each comment's name and date locked for the audit trail.</p>
+        <span class="ref">Grant Data View</span>
+      </li>
+      <li class="item">
+        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+        <h3>BAR notes in BANISTER</h3>
+        <p>For grants in the Budget Availability Report, its notes now show read-only as a second view in Comments.</p>
+        <span class="ref">Grant Data View</span>
+      </li>
+      <li class="item">
+        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
+        <h3>Find the award fast</h3>
+        <p>New award searches proposals as you type, by title, PI or grant code.</p>
+        <span class="ref">Post-Award</span>
+      </li>
+      <li class="item">
+        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
+        <h3>A calmer Grant Data View</h3>
+        <p>The Grant Code in the header, the status on the left and its moves on the right, no step or fill counters, and the total award's math on hover.</p>
+        <span class="ref">Grant Data View</span>
+      </li>
+      <li class="item">
+        <span class="tag fixed"><svg><use href="#i-check"/></svg>Fixed</span>
+        <h3>Steady dropdowns</h3>
+        <p>Opening a dropdown no longer makes the form jump.</p>
+        <span class="ref">Grant Data View</span>
+      </li>
+      <li class="item">
+        <span class="tag behind"><svg><use href="#i-gear"/></svg>Behind the scenes</span>
+        <h3>The SPARC Master Calendar</h3>
+        <p>BANISTER's Google Calendar now has the office's name, and pages say "a future phase" instead of phase numbers.</p>
+        <span class="ref">Calendar</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="day" aria-labelledby="d4">
+    <div class="day-h">
+      <p class="dow" id="d4">Friday</p>
+      <p class="date">Dec 4, 2026</p>
+      <span class="count">2 changes</span>
+      <p class="theme">Picking and viewing, your way.</p>
+    </div>
+    <ul class="items">
+      <li class="item">
+        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+        <h3>Searchable pickers</h3>
+        <p>Every dropdown became a picker with a search box, so long lists like people and sponsors are a few keystrokes away.</p>
+        <span class="ref">Pull request #19</span>
+      </li>
+      <li class="item">
+        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+        <h3>Your view, your way</h3>
+        <p>Pick cards or a list for grants, and bars or dots for the calendar, in User Settings.</p>
+        <span class="ref">Pull request #18</span>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<section class="thanks" aria-labelledby="thanks-h">
+  <div class="thanks-card">
+    <div>
+      <h2 id="thanks-h">Thank you, testers</h2>
+      <p>Most of this week started as an issue someone filed after trying BANISTER and wanting it better. Keep them coming: every one gets read, and most get built.</p>
+    </div>
+    <div class="big-n">38<small>Issues closed this week</small></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-row">
+    <span>SPONSORED PROGRAMS, AGREEMENTS, RESEARCH &amp; CONTRACTS (SPARC)</span>
+    <span>SOUTHERN UTAH UNIVERSITY</span>
+  </div>
+  <div class="foot-credit">
+    <img src="assets/rat-red.png" alt="" aria-hidden="true">
+    <span>Developed by RATs</span>
+  </div>
+</footer>
+
+<script>
+  /* The bolt strikes once when the page opens, and again each time it's clicked. */
+  (function(){
+    var bolt = document.getElementById('strike');
+    function strike(){ bolt.classList.remove('go'); void bolt.offsetWidth; bolt.classList.add('go'); }
+    bolt.addEventListener('click', strike);
+    strike();
+  })();
+
+  /* The stats count up from zero once, unless the reader asks for reduced motion. */
+  (function(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var end = Number(el.dataset.count), start = null;
+      function step(t){
+        if (start === null) start = t;
+        var k = Math.min(1, (t - start) / 1100);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      }
+      el.textContent = '0';
+      requestAnimationFrame(step);
+    });
+  })();
+</script>
+</body>
+</html>
