@@ -223,31 +223,9 @@
   .strike .halo{ transform-origin: 150px 150px; }
   .strike-hint{ font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); text-align: center; margin: 0.6rem 0 0; }
 
-  /* ---------- The week, one day at a time ---------- */
-  .week{ max-width: 1180px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem) 3rem; }
-  .day{
-    display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
-    gap: clamp(1rem, 3vw, 2.5rem);
-    padding: 2.25rem 0;
-    border-top: 1px solid var(--border);
-  }
-  .day-h{ position: relative; }
-  .day-h .dow{ font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; margin: 0; letter-spacing: 0.02em; }
-  .day-h .date{ font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); margin: 0.2rem 0 0.6rem; }
-  .day-h .count{
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent-bright);
-    border: 1px solid var(--accent-dim);
-    border-radius: 999px;
-    padding: 0.15rem 0.6rem;
-  }
-  .day-h .theme{ font-size: 0.88rem; color: var(--text-faint); margin: 0.8rem 0 0; max-width: 22ch; }
-  .items{ display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.9rem; list-style: none; margin: 0; padding: 0; }
+  /* ---------- Every improvement, as one grid of cards ---------- */
+  .week{ max-width: 1180px; margin: 0 auto; padding: 1rem clamp(1.25rem, 4vw, 3rem) 3rem; }
+  .items{ display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-flow: dense; gap: 0.9rem; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); padding-top: 2.25rem; }
   .item{
     background: var(--surface);
     border: 1px solid var(--border);
@@ -263,7 +241,7 @@
   .item p{ margin: 0; color: var(--text-dim); font-size: 0.93rem; }
   .item .ref{ margin-top: auto; padding-top: 0.4rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-faint); letter-spacing: 0.04em; }
   .item.big{
-    grid-column: 1 / -1;
+    grid-column: span 2;
     border-color: var(--accent-dim);
     background: linear-gradient(135deg, var(--accent-wash), transparent 70%), var(--surface);
     padding: 1.3rem 1.4rem 1.2rem;
@@ -313,8 +291,9 @@
     .topbar .mark span.label{ display: none; }
     .hero{ grid-template-columns: 1fr; }
     .hero-side{ max-width: 200px; margin: 0 auto; order: -1; }
-    .day{ grid-template-columns: 1fr; padding: 1.75rem 0; }
-    .day-h .theme{ max-width: none; }
+  }
+  @media (max-width: 600px){
+    .item.big{ grid-column: auto; }
   }
 </style>
 </head>
@@ -340,11 +319,10 @@
   <div>
     <p class="eyebrow">The last 7 days · Dec 4 – 11, 2026</p>
     <h1>A week of <em>lightning</em></h1>
-    <p class="lede">Everything that landed in BANISTER this week, from a full rework after alpha testing to statuses that move themselves and grants that come in straight from their files. Each one started as a note from someone who tried it and wanted it better.</p>
+    <p class="lede">Everything that landed in BANISTER this week, from a full rework after alpha testing to statuses that move themselves and work that's never lost. Each one started as a note from someone who tried it and wanted it better.</p>
     <div class="stat-row">
-      <div class="stat-chip"><b data-count="22">22</b><span>Improvements</span></div>
+      <div class="stat-chip"><b data-count="18">18</b><span>Improvements</span></div>
       <div class="stat-chip"><b data-count="38">38</b><span>Issues closed</span></div>
-      <div class="stat-chip"><b data-count="26">26</b><span>Commits</span></div>
     </div>
   </div>
   <div class="hero-side">
@@ -361,184 +339,117 @@
   </div>
 </header>
 
-<main class="week">
-
-  <section class="day" aria-labelledby="d11">
-    <div class="day-h">
-      <p class="dow" id="d11">Friday</p>
-      <p class="date">Dec 11, 2026</p>
-      <span class="count">5 changes</span>
-      <p class="theme">Tester fixes, and one command for bringing grants in.</p>
-    </div>
-    <ul class="items">
-      <li class="item big">
-        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
-        <h3>Never lose your work</h3>
-        <p>A new proposal in progress, or unsaved edits to any grant, now stay in your browser. Reload, close the tab or wander off to another page, and BANISTER picks up right where you left off. Save or Cancel clears it.</p>
-        <span class="ref">Issue #46</span>
-      </li>
-      <li class="item">
-        <span class="tag fixed"><svg><use href="#i-check"/></svg>Fixed</span>
-        <h3>No more accidental nudges</h3>
-        <p>Money and rate boxes lost their tiny arrows, so a stray click or scroll can't move an amount by a dollar. Type $1,250,000 or 45% and it just works.</p>
-        <span class="ref">Issue #53</span>
-      </li>
-      <li class="item">
-        <span class="tag fixed"><svg><use href="#i-check"/></svg>Fixed</span>
-        <h3>Dates that make sense</h3>
-        <p>Date boxes stop at a 4-digit year, and impossible dates like 02/30/2025 or 02/29/20244 are turned away, on the page and on the server.</p>
-        <span class="ref">Issue #42</span>
-      </li>
-      <li class="item">
-        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
-        <h3>/data-entry</h3>
-        <p>One command brings existing grants into BANISTER from their Grant Codes. It checks it has what it needs before it starts, reads the files, then imports.</p>
-        <span class="ref">Grant import</span>
-      </li>
-      <li class="item">
-        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
-        <h3>Asks instead of guessing</h3>
-        <p>When a grant's files leave a high-stakes value in doubt, the extractor asks a person rather than picking one.</p>
-        <span class="ref">Grant import</span>
-      </li>
-    </ul>
-  </section>
-
-  <section class="day" aria-labelledby="d10">
-    <div class="day-h">
-      <p class="dow" id="d10">Thursday</p>
-      <p class="date">Dec 10, 2026</p>
-      <span class="count">3 changes</span>
-      <p class="theme">Real grants, ready to come in.</p>
-    </div>
-    <ul class="items">
-      <li class="item big">
-        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
-        <h3>Grants come in from their files</h3>
-        <p>Two independent readers go through each grant's files in SPARC's shared drive, a review settles anywhere they differ, and every value is checked against the Data Dictionary and BANISTER's own rules before it's imported.</p>
-        <span class="ref">Pull request #56</span>
-      </li>
-      <li class="item">
-        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
-        <h3>Awarded Date, defined</h3>
-        <p>It's the date the award is fully executed, so everyone records the same day.</p>
-        <span class="ref">Pull request #55</span>
-      </li>
-      <li class="item">
-        <span class="tag behind"><svg><use href="#i-gear"/></svg>Behind the scenes</span>
-        <h3>The Dictionary, for agents</h3>
-        <p>The Data Dictionary is now published as plain JSON for AI agents, kept in step with the map.</p>
-        <span class="ref">Project map</span>
-      </li>
-    </ul>
-  </section>
-
-  <section class="day" aria-labelledby="d8">
-    <div class="day-h">
-      <p class="dow" id="d8">Tuesday</p>
-      <p class="date">Dec 8, 2026</p>
-      <span class="count">12 changes</span>
-      <p class="theme">Alpha-testing day: the big rework, and the rules that keep grants right.</p>
-    </div>
-    <ul class="items">
-      <li class="item big">
-        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
-        <h3>Rebuilt from alpha testing</h3>
-        <p>Pre-Award, Post-Award and the Grant Data View were reworked around testers' feedback: views by status, sorting, New proposal and New award, required-field checks, a cleaner History and the status-move animation.</p>
-        <span class="ref">Alpha feedback</span>
-      </li>
-      <li class="item big">
-        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
-        <h3>Statuses that move themselves</h3>
-        <p>A Submitted proposal goes Dormant after a year with no word, and an award moves to In Closeout once its End Date passes. Change the date and the grant moves back. Anyone can still make these moves by hand; now nobody has to.</p>
-        <span class="ref">Statuses</span>
-      </li>
-      <li class="item">
-        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
-        <h3>Lightning for Submitted</h3>
-        <p>The lightning strike now celebrates a submission too, alongside Awarded and Completed.</p>
-        <span class="ref">Small touches</span>
-      </li>
-      <li class="item">
-        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
-        <h3>Required fields stay filled</h3>
-        <p>A save can't empty a field the grant's status needs.</p>
-        <span class="ref">Data rules</span>
-      </li>
-      <li class="item">
-        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
-        <h3>Smarter money and indirects</h3>
-        <p>Whole dollars, rates to two decimals, and the Indirect Description sets the base and rate: Fully Negotiated Rate locks to 45% on campus or 16.3% off campus.</p>
-        <span class="ref">Data rules</span>
-      </li>
-      <li class="item">
-        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
-        <h3>Fields that show when they apply</h3>
-        <p>Prime Sponsor only for subawards, its award number only once there's a prime sponsor, and Federal Flow Through only for non-federal money. Funding Source and Type now come first.</p>
-        <span class="ref">Grant Data View</span>
-      </li>
-      <li class="item">
-        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
-        <h3>Comments as a conversation</h3>
-        <p>A real thread with a box to post, and each comment's name and date locked for the audit trail.</p>
-        <span class="ref">Grant Data View</span>
-      </li>
-      <li class="item">
-        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
-        <h3>BAR notes in BANISTER</h3>
-        <p>For grants in the Budget Availability Report, its notes now show read-only as a second view in Comments.</p>
-        <span class="ref">Grant Data View</span>
-      </li>
-      <li class="item">
-        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
-        <h3>Find the award fast</h3>
-        <p>New award searches proposals as you type, by title, PI or grant code.</p>
-        <span class="ref">Post-Award</span>
-      </li>
-      <li class="item">
-        <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
-        <h3>A calmer Grant Data View</h3>
-        <p>The Grant Code in the header, the status on the left and its moves on the right, no step or fill counters, and the total award's math on hover.</p>
-        <span class="ref">Grant Data View</span>
-      </li>
-      <li class="item">
-        <span class="tag fixed"><svg><use href="#i-check"/></svg>Fixed</span>
-        <h3>Steady dropdowns</h3>
-        <p>Opening a dropdown no longer makes the form jump.</p>
-        <span class="ref">Grant Data View</span>
-      </li>
-      <li class="item">
-        <span class="tag behind"><svg><use href="#i-gear"/></svg>Behind the scenes</span>
-        <h3>The SPARC Master Calendar</h3>
-        <p>BANISTER's Google Calendar now has the office's name, and pages say "a future phase" instead of phase numbers.</p>
-        <span class="ref">Calendar</span>
-      </li>
-    </ul>
-  </section>
-
-  <section class="day" aria-labelledby="d4">
-    <div class="day-h">
-      <p class="dow" id="d4">Friday</p>
-      <p class="date">Dec 4, 2026</p>
-      <span class="count">2 changes</span>
-      <p class="theme">Picking and viewing, your way.</p>
-    </div>
-    <ul class="items">
-      <li class="item">
-        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
-        <h3>Searchable pickers</h3>
-        <p>Every dropdown became a picker with a search box, so long lists like people and sponsors are a few keystrokes away.</p>
-        <span class="ref">Pull request #19</span>
-      </li>
-      <li class="item">
-        <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
-        <h3>Your view, your way</h3>
-        <p>Pick cards or a list for grants, and bars or dots for the calendar, in User Settings.</p>
-        <span class="ref">Pull request #18</span>
-      </li>
-    </ul>
-  </section>
-
+<main class="week" aria-label="This week's improvements">
+  <ul class="items">
+    <li class="item big">
+      <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
+      <h3>Rebuilt from alpha testing</h3>
+      <p>Pre-Award, Post-Award and the Grant Data View were reworked around testers' feedback: views by status, sorting, New proposal and New award, required-field checks, a cleaner History and the status-move animation.</p>
+      <span class="ref">Alpha feedback</span>
+    </li>
+    <li class="item big">
+      <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+      <h3>Statuses that move themselves</h3>
+      <p>A Submitted proposal goes Dormant after a year with no word, and an award moves to In Closeout once its End Date passes. Change the date and the grant moves back. Anyone can still make these moves by hand; now nobody has to.</p>
+      <span class="ref">Statuses</span>
+    </li>
+    <li class="item big">
+      <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+      <h3>Never lose your work</h3>
+      <p>A new proposal in progress, or unsaved edits to any grant, now stay in your browser. Reload, close the tab or wander off to another page, and BANISTER picks up right where you left off. Save or Cancel clears it.</p>
+      <span class="ref">Issue #46</span>
+    </li>
+    <li class="item">
+      <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+      <h3>Lightning for Submitted</h3>
+      <p>The lightning strike now celebrates a submission too, alongside Awarded and Completed.</p>
+      <span class="ref">Small touches</span>
+    </li>
+    <li class="item">
+      <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+      <h3>Comments as a conversation</h3>
+      <p>A real thread with a box to post, and each comment's name and date locked for the audit trail.</p>
+      <span class="ref">Grant Data View</span>
+    </li>
+    <li class="item">
+      <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+      <h3>BAR notes in BANISTER</h3>
+      <p>For grants in the Budget Availability Report, its notes now show read-only as a second view in Comments.</p>
+      <span class="ref">Grant Data View</span>
+    </li>
+    <li class="item">
+      <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+      <h3>Searchable pickers</h3>
+      <p>Every dropdown became a picker with a search box, so long lists like people and sponsors are a few keystrokes away.</p>
+      <span class="ref">Pull request #19</span>
+    </li>
+    <li class="item">
+      <span class="tag new"><svg><use href="#i-bolt"/></svg>New</span>
+      <h3>Your view, your way</h3>
+      <p>Pick cards or a list for grants, and bars or dots for the calendar, in User Settings.</p>
+      <span class="ref">Pull request #18</span>
+    </li>
+    <li class="item">
+      <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
+      <h3>Smarter money and indirects</h3>
+      <p>Whole dollars, rates to two decimals, and the Indirect Description sets the base and rate: Fully Negotiated Rate locks to 45% on campus or 16.3% off campus.</p>
+      <span class="ref">Data rules</span>
+    </li>
+    <li class="item">
+      <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
+      <h3>Fields that show when they apply</h3>
+      <p>Prime Sponsor only for subawards, its award number only once there's a prime sponsor, and Federal Flow Through only for non-federal money. Funding Source and Type now come first.</p>
+      <span class="ref">Grant Data View</span>
+    </li>
+    <li class="item">
+      <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
+      <h3>Required fields stay filled</h3>
+      <p>A save can't empty a field the grant's status needs.</p>
+      <span class="ref">Data rules</span>
+    </li>
+    <li class="item">
+      <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
+      <h3>Find the award fast</h3>
+      <p>New award searches proposals as you type, by title, PI or grant code.</p>
+      <span class="ref">Post-Award</span>
+    </li>
+    <li class="item">
+      <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
+      <h3>A calmer Grant Data View</h3>
+      <p>The Grant Code in the header, the status on the left and its moves on the right, no step or fill counters, and the total award's math on hover.</p>
+      <span class="ref">Grant Data View</span>
+    </li>
+    <li class="item">
+      <span class="tag better"><svg><use href="#i-up"/></svg>Better</span>
+      <h3>Awarded Date, defined</h3>
+      <p>It's the date the award is fully executed, so everyone records the same day.</p>
+      <span class="ref">Pull request #55</span>
+    </li>
+    <li class="item">
+      <span class="tag fixed"><svg><use href="#i-check"/></svg>Fixed</span>
+      <h3>No more accidental nudges</h3>
+      <p>Money and rate boxes lost their tiny arrows, so a stray click or scroll can't move an amount by a dollar. Type $1,250,000 or 45% and it just works.</p>
+      <span class="ref">Issue #53</span>
+    </li>
+    <li class="item">
+      <span class="tag fixed"><svg><use href="#i-check"/></svg>Fixed</span>
+      <h3>Dates that make sense</h3>
+      <p>Date boxes stop at a 4-digit year, and impossible dates like 02/30/2025 or 02/29/20244 are turned away, on the page and on the server.</p>
+      <span class="ref">Issue #42</span>
+    </li>
+    <li class="item">
+      <span class="tag fixed"><svg><use href="#i-check"/></svg>Fixed</span>
+      <h3>Steady dropdowns</h3>
+      <p>Opening a dropdown no longer makes the form jump.</p>
+      <span class="ref">Grant Data View</span>
+    </li>
+    <li class="item">
+      <span class="tag behind"><svg><use href="#i-gear"/></svg>Behind the scenes</span>
+      <h3>The SPARC Master Calendar</h3>
+      <p>BANISTER's Google Calendar now has the office's name, and pages say "a future phase" instead of phase numbers.</p>
+      <span class="ref">Calendar</span>
+    </li>
+  </ul>
 </main>
 
 <section class="thanks" aria-labelledby="thanks-h">
