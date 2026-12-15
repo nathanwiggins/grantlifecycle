@@ -71,11 +71,6 @@ Unless a request explicitly says otherwise, keep these intact:
 - `plan.html` — the plan for BANISTER, the new SPARC Data system (from the team's whiteboard
   brainstorm). Same design system and same self-contained rules as
   `index.html`. Not linked from the main page — reachable only by direct URL.
-- `extraction.json` — `plan.html`'s Data Dictionary section as plain JSON,
-  so an AI agent given its link gets only the JSON, no HTML. It's a
-  hand-kept copy: whenever the Data Dictionary in `plan.html` changes,
-  update it in the same commit. Reachable only by direct URL; `plan.html`
-  doesn't link to it.
 - `changelog.html` — a celebratory list of the week's BANISTER improvements, written by hand from
   the banister repo's commits in plain words (that repo is private, so no links to it). Same
   design system and self-contained rules. Linked from `plan.html`'s top bar as "What's new".
